@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>از شما آموختم</title>
+  <base target="_top">
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg: #0a1a3f; --card: #142347; --card2: #1b2c55; --line: #2a3b66;
+      --text: #f4f1ea; --muted: #9aa6c4; --acc: #2ec4b6; --acc-dim: #0f3a45; --link: #7fb6ff;
+      --err: #ff6b6b; --warn-bg: #10323a;
+    }
+    body { margin: 0; padding: 14px; font-family: "Vazirmatn", Tahoma, sans-serif; color: var(--text);
+      background: var(--bg) radial-gradient(circle at 50% 0%, #143a6e 0, #0a1a3f 55%) no-repeat; }
+    .wrap { max-width: 460px; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .logo { display: block; width: 62%; max-width: 220px; margin: 0 auto 2px; border-radius: 14px; }
+    .sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+
+    .question { background: var(--acc-dim); border: 1px solid var(--acc); border-radius: 14px; padding: 14px; text-align: center; }
+    .question small { display: block; color: var(--acc); font-size: 13px; margin-bottom: 4px; }
+    .question div { font-size: 17px; font-weight: 700; line-height: 1.8; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+    .chip { background: var(--card2); border: 1px solid var(--line); border-radius: 20px; padding: 4px 10px; font-size: 12.5px; color: var(--text); }
+
+    .tabs { display: flex; gap: 6px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 12px; }
+    .tabs button { flex: 1; margin: 0; padding: 10px 4px; font-size: 13px; font-weight: 700; border-radius: 9px; background: transparent; color: var(--muted); }
+    .tabs button.on { background: var(--acc); color: #04262a; }
+
+    h2 { font-size: 16px; margin: 0 0 4px; }
+    .note { font-size: 13px; color: var(--muted); line-height: 1.9; }
+    .steps { display: flex; gap: 6px; margin: 10px 0 4px; }
+    .steps div { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); background: var(--card2); border-radius: 8px; padding: 6px 2px; }
+    .steps b { display: block; color: var(--acc); font-size: 14px; }
+    .warn { background: var(--warn-bg); border: 1px solid #25707a; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.9; margin-top: 10px; }
+
+    label.f { display: block; font-size: 14px; margin: 14px 0 6px; font-weight: 500; }
+    label.f small { color: var(--muted); font-weight: 400; }
+    .req { color: var(--err); }
+    input[type=text], input[type=tel], textarea {
+      width: 100%; padding: 12px; font-size: 16px; font-family: inherit;
+      background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; outline: none; -webkit-appearance: none;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--acc); }
+    input::placeholder, textarea::placeholder { color: #6c7899; }
+    .seg { display: flex; gap: 8px; }
+    .seg button { flex: 1; margin: 0; padding: 12px; font-size: 14px; font-weight: 500; background: var(--card2); color: var(--text); border: 1px solid var(--line); }
+    .seg button.on { border-color: var(--acc); background: var(--acc-dim); color: var(--acc); font-weight: 700; }
+    .group { border: 1px dashed var(--line); border-radius: 12px; padding: 2px 12px 12px; margin-top: 14px; }
+    .group > .gt { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+    details.box { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
+    details.box summary { cursor: pointer; font-weight: 700; color: var(--acc); font-size: 14px; list-style: none; }
+    details.box summary::-webkit-details-marker { display: none; }
+    details.box summary::after { content: " ▾"; }
+    details.box[open] summary::after { content: " ▴"; }
+    details.box ol, details.box ul { margin: 10px 0 0; padding-right: 20px; font-size: 13.5px; line-height: 2; }
+    details.box p { font-size: 13.5px; line-height: 2; margin: 8px 0 0; }
+    .ok { color: #5fd39a; } .no { color: var(--err); }
+
+    .agree { display: flex; gap: 10px; align-items: center; margin-top: 12px; padding: 12px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; cursor: pointer; }
+    .agree input { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--acc); margin: 0; }
+
+    button { width: 100%; margin-top: 16px; padding: 14px; font-size: 16px; font-weight: 700; font-family: inherit; border: 0; border-radius: 10px;
+      background: linear-gradient(135deg,#5fe0d3,#1ea89c); color: #04262a; cursor: pointer; }
+    button:disabled { background: #26355e; color: #7d88a6; }
+    button.sec { background: var(--card2); color: var(--text); border: 1px solid var(--line); }
+    .error { color: var(--err); font-size: 14px; margin-top: 10px; text-align: center; line-height: 1.8; }
+    .result { text-align: center; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 13px; background: var(--acc-dim); color: var(--acc); border: 1px solid var(--acc); }
+    .code { font-size: 58px; font-weight: 800; color: var(--acc); margin: 6px 0; direction: ltr; }
+    #shotImg { width: 100%; border-radius: 12px; margin-top: 12px; }
+    a { color: var(--link); }
+    .hidden { display: none !important; }
+  </style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b1a2e">
+</head>
+<body>
+<div class="wrap">
+
+  <img id="logoImg" class="logo" src="logo.png" alt="از شما آموختم">
+  <div class="sub">گفت‌وگوهای مردمی سمنان</div>
+
+  <div class="card">
+    <div class="question">
+      <small>پرسش این هفته</small>
+      <div id="questionText">...</div>
+    </div>
+    <div class="chips">
+      <span class="chip">📅 <span id="dateText">...</span></span>
+      <span class="chip">🕗 <span id="timeText">...</span></span>
+      <span class="chip">📍 <span id="locText">...</span></span>
+    </div>
+  </div>
+
+  <div id="loading" class="note" style="text-align:center">در حال بارگذاری...</div>
+
+  <!-- نتیجه: کد هویتی -->
+  <div id="resultBox" class="card hidden result">
+    <span id="statusBadge" class="badge"></span>
+    <div style="margin-top:10px">کد هویتی شما:</div>
+    <div class="code" id="code"></div>
+    <div class="note" id="resultNote"></div>
+    <button onclick="downloadCard()">ذخیره عکس کد هویتی</button>
+    <div id="dlHint" class="note hidden" style="margin-top:10px">اگر دانلود انجام نشد، انگشت خود را روی عکس زیر نگه دارید و «ذخیره تصویر» را بزنید.</div>
+    <img id="shotImg" class="hidden" alt="کارت کد هویتی">
+  </div>
+
+  <div id="main" class="hidden">
+    <div class="tabs">
+      <button type="button" id="tab-speak" class="on" onclick="setTab('speak')">🎤 نوبت صحبت</button>
+      <button type="button" id="tab-text" onclick="setTab('text')">✉️ ارسال متن</button>
+      <button type="button" id="tab-sug" onclick="setTab('sug')">💡 پیشنهاد پرسش</button>
+    </div>
+
+    <!-- ===== نوبت صحبت ===== -->
+    <div id="pane-speak" class="card">
+      <h2>نوبت صحبت در جایگاه</h2>
+      <div class="steps"><div><b>۱</b>جنسیت</div><div><b>۲</b>تأیید قوانین</div><div><b>۳</b>دریافت کد</div></div>
+      <div id="closed" class="error hidden"></div>
+      <div id="speakForm">
+        <div id="reserveWarn" class="warn hidden">
+          ظرفیت نوبت‌های این هفته تکمیل شده است. می‌توانید <b>رزرو</b> کنید تا اگر کسی حاضر نشد، با شما هماهنگ کنیم. برای رزرو، نام و شماره تماس لازم است.
+        </div>
+
+        <label class="f">جنسیت <span class="req">*</span></label>
+        <div class="seg" id="genderSeg">
+          <button type="button" data-v="male" onclick="pickGender(this)">آقا</button>
+          <button type="button" data-v="female" onclick="pickGender(this)">خانم</button>
+        </div>
+
+        <div class="group">
+          <div class="gt" id="contactTitle">اطلاعات تماس <small>(اختیاری – فقط برای هماهنگی نوبت)</small></div>
+          <label class="f">نام و نام خانوادگی <span id="nameReq" class="req hidden">*</span></label>
+          <input type="text" id="name" maxlength="60" autocomplete="name">
+          <label class="f">شماره تماس <span id="phoneReq" class="req hidden">*</span></label>
+          <input type="tel" id="phone" maxlength="15" placeholder="0912xxxxxxx" dir="ltr" inputmode="tel">
+        </div>
+
+        <label class="f">چکیده صحبت شما <small>(اختیاری)</small></label>
+        <input type="text" id="summary" maxlength="300" placeholder="در یک جمله، می‌خواهید درباره‌ی چه حرف بزنید؟">
+
+        <details class="box" id="rulesBox">
+          <summary>قوانین گفت‌وگو (برای مطالعه بزنید)</summary>
+          <ol>
+            <li>مدت برنامه ۲۰ دقیقه است و هر هفته حدود ۵ نفر فرصت صحبت دارند.</li>
+            <li>زمان صحبت هر نفر روی نمایشگر نمایش داده می‌شود.</li>
+            <li>نوبت‌ها با هماهنگی مسئول برنامه در محل اجتماع مشخص می‌شود.</li>
+            <li>اگر دیر رسیدید، با نشان دادن کد هویتی به مسئول برنامه، آخر صف همان شب قرار می‌گیرید.</li>
+            <li>توهین به جایگاه و اشخاص ممنوع است.</li>
+            <li>اتهام زدن به افراد با ذکر نام ممنوع است.</li>
+            <li>شعار قومیتی، مذهبی و تفرقه‌انگیز ممنوع است.</li>
+            <li>در صورت تخطی از قوانین، یک بار تذکر داده می‌شود و بار دوم میکروفون با احترام گرفته می‌شود.</li>
+            <li>متن‌ها و صوت‌های ارسالی در آینده در کانال برنامه منتشر می‌شود.</li>
+            <li>مطالب مطرح‌شده جمع‌بندی و به مسئولان مربوط منتقل می‌شود.</li>
+          </ol>
+        </details>
+
+        <label class="agree"><input type="checkbox" id="agree" onchange="updateForm()"><span>قوانین گفت‌وگو را خواندم و می‌پذیرم.</span></label>
+
+        <button id="btn" type="button" onclick="submitSpeak()">دریافت نوبت</button>
+        <div id="err" class="error"></div>
+      </div>
+    </div>
+
+    <!-- ===== ارسال متن ===== -->
+    <div id="pane-text" class="card hidden">
+      <h2>ارسال متن یا صوت</h2>
+      <div class="note">اگر نمی‌خواهید در جایگاه صحبت کنید، حرفتان را بنویسید. برای متن، کد و نوبت لازم نیست؛ مطالب در کانال برنامه منتشر می‌شود.<span id="voiceNote"></span></div>
+      <div id="textForm">
+        <label class="f">متن شما <span class="req">*</span></label>
+        <textarea id="message" maxlength="3000" placeholder="حرف خود را اینجا بنویسید"></textarea>
+        <label class="f">نام <small>(اختیاری)</small></label>
+        <input type="text" id="tName" maxlength="60">
+        <button id="tBtn" type="button" onclick="submitText()">ارسال متن</button>
+        <div id="tErr" class="error"></div>
+      </div>
+      <div id="textDone" class="result hidden">
+        <div class="code" style="font-size:40px">✓</div>
+        <div>متن شما دریافت شد. ممنون از مشارکتتان.</div>
+      </div>
+    </div>
+
+    <!-- ===== پیشنهاد پرسش ===== -->
+    <div id="pane-sug" class="card hidden">
+      <h2>پیشنهاد پرسش یا موضوع</h2>
+      <div class="note">دوست دارید هفته‌های بعد درباره‌ی چه حرف بزنیم؟ پرسش یا موضوع پیشنهادی خود را درباره‌ی <b>مسائل روز</b> بنویسید.</div>
+
+      <details class="box">
+        <summary>راهنمای نوشتن یک پرسش خوب</summary>
+        <p>پرسش خوب، پرسشی است که <b>هر کسی از تجربه‌ی خودش</b> جوابی برایش داشته باشد و جواب‌ها با هم فرق کند.</p>
+        <ul>
+          <li><b>درباره‌ی مسائل روز باشد؛</b> موضوعی که این روزها ذهن مردم را درگیر کرده است.</li>
+          <li><b>باز بپرسید، نه بله یا نه.</b> «آیا ... یا نه؟» جواب همه را یکی می‌کند و بحث زود تمام می‌شود.</li>
+          <li><b>جواب از پیش معلوم نداشته باشد.</b> اگر همه از قبل جواب را می‌دانند، کسی برای صحبت نمی‌آید.</li>
+          <li><b>از زندگی روزمره باشد، نه تحلیل تخصصی.</b> مردم از تجربه‌ی خودشان راحت‌تر حرف می‌زنند تا از سیاست خارجی.</li>
+          <li><b>ملموس و نزدیک باشد:</b> سمنان، محله، خانواده، جوان‌ها.</li>
+          <li><b>به «ما چه کاری می‌توانیم بکنیم» برسد.</b> این‌طور حرف‌ها به پیشنهاد و عمل ختم می‌شود.</li>
+          <li><b>کوتاه و ساده باشد،</b> در یک جمله.</li>
+          <li><b>از موضوعات تفرقه‌انگیز و جناحی پرهیز کنید.</b></li>
+        </ul>
+        <p><b>چند شروع آماده:</b><br>
+          «اگر شما ... بودید، چه چیزی را عوض می‌کردید؟»<br>
+          «چه کاری از دست ما مردم برمی‌آید تا ...؟»<br>
+          «از ... چه درسی گرفته‌اید که امروز هم به کار می‌آید؟»</p>
+        <p><span class="no">✗</span> «آیا گرانی زندگی مردم را سخت کرده است یا نه؟»<br>
+          <small style="color:var(--muted)">جواب همه «بله» است و بحث با یک کلمه تمام می‌شود.</small><br>
+          <span class="ok">✓</span> «در روزهای گرانی، ما مردم چطور می‌توانیم هوای هم را داشته باشیم؟»<br>
+          <small style="color:var(--muted)">هر کس از تجربه‌ی خودش راهکار متفاوتی می‌گوید.</small><br><br>
+          <span class="ok">✓</span> «اگر شما برگزارکننده‌ی این اجتماع بودید، چه چیزی را عوض می‌کردید تا جوان‌ها بیشتر بیایند؟»<br>
+          <span class="ok">✓</span> «سمنان برای جوان‌ها چه کم دارد و ما مردم چه سهمی می‌توانیم داشته باشیم؟»<br>
+          <span class="ok">✓</span> «کدام رسم و سنت خوب قدیمی سمنان را باید دوباره زنده کنیم؟»</p>
+      </details>
+
+      <div id="sugForm">
+        <label class="f">پرسش یا موضوع پیشنهادی <span class="req">*</span></label>
+        <textarea id="sugText" maxlength="1000" placeholder="مثلاً: چه کاری از دست ما برمی‌آید تا ..."></textarea>
+        <label class="f">نام <small>(اختیاری)</small></label>
+        <input type="text" id="sugName" maxlength="60">
+        <button id="sBtn" type="button" onclick="submitSug()">ثبت پیشنهاد</button>
+        <div id="sErr" class="error"></div>
+      </div>
+      <div id="sugDone" class="result hidden">
+        <div class="code" style="font-size:40px">✓</div>
+        <div>پیشنهاد شما ثبت شد. ممنون!</div>
+        <button class="sec" type="button" onclick="newSug()">ثبت پیشنهاد دیگر</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbz8zLQvs6c29FmelQy9R9kz6EqBnG0mKYCCTrNgQV87kremyoz83VbRbtF4MIYbupo/exec';
+window.google = { script: { get run() {
+  var ok = function(){}, fail = function(){};
+  var call = function(fn){ return function(){
+    var args = Array.prototype.slice.call(arguments);
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(j && j.__error){ fail({message:j.__error}); } else { ok(j); } })
+      .catch(function(e){ fail({message:'خطا در اتصال'}); });
+  };};
+  var o = { withSuccessHandler:function(f){ok=f;return o;}, withFailureHandler:function(f){fail=f;return o;} };
+  ["getStatus", "register", "suggest", "adminLogin", "adminGetData", "adminAddWalkIn", "adminUpdate", "adminDelete", "adminSetOpen", "adminSaveSettings", "adminSetCapacity", "adminResetCounter"].forEach(function(n){ o[n]=call(n); });
+  return o;
+} } };
+</script>
+<script>
+  var STORE_KEY = 'tribune_code_v2';
+  var S = null;
+  var INFO = { dateLabel: '', reserve: false };
+  var GENDER = '';
+
+  function $(id) { return document.getElementById(id); }
+  function show(id) { $(id).classList.remove('hidden'); }
+  function hide(id) { $(id).classList.add('hidden'); }
+  function toggle(id, on) { on ? show(id) : hide(id); }
+
+  function faDate(iso) {
+    try {
+      return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+        .format(new Date(iso + 'T12:00:00Z'));
+    } catch (e) { return iso; }
+  }
+  function getSaved() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; } }
+  function save(o) { try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) {} }
+
+  function setTab(t) {
+    ['speak', 'text', 'sug'].forEach(function (k) {
+      $('tab-' + k).classList.toggle('on', k === t);
+      toggle('pane-' + k, k === t);
+    });
+  }
+
+  function pickGender(el) {
+    GENDER = el.getAttribute('data-v');
+    var bs = $('genderSeg').querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === el);
+    $('err').textContent = '';
+  }
+
+  function updateForm() {
+    var reserve = S && S.mainFull;
+    toggle('reserveWarn', reserve);
+    toggle('nameReq', reserve); toggle('phoneReq', reserve);
+    $('contactTitle').innerHTML = reserve ? 'اطلاعات تماس <small>(برای رزرو الزامی است)</small>' : 'اطلاعات تماس <small>(اختیاری – فقط برای هماهنگی نوبت)</small>';
+    $('btn').textContent = reserve ? 'ثبت رزرو' : 'دریافت نوبت';
+  }
+
+  function showResult(code, reserve) {
+    INFO.reserve = reserve;
+    $('code').textContent = code;
+    $('statusBadge').textContent = reserve ? 'رزرو' : 'نوبت اصلی';
+    $('resultNote').innerHTML = reserve
+      ? 'شما در لیست رزرو هستید. اگر یکی از نفرات حاضر نشد، با شما تماس می‌گیریم.<br>این کد هویتی را به مسئول برنامه نشان دهید.'
+      : 'این کد هویتی را به مسئول برنامه نشان دهید.<br>نوبت‌ها با هماهنگی مسئول برنامه در محل اجتماع مشخص می‌شود.';
+    hide('speakForm');
+    show('resultBox');
+    window.scrollTo(0, 0);
+  }
+
+  google.script.run
+    .withSuccessHandler(function (s) {
+      S = s;
+      hide('loading');
+      INFO.dateLabel = s.dateText || faDate(s.eventDate);
+      $('questionText').textContent = s.question;
+      $('dateText').textContent = INFO.dateLabel;
+      $('timeText').textContent = s.timeText;
+      $('locText').textContent = s.location;
+      if (s.voiceContact) {
+        var id = s.voiceContact.replace('@', '');
+        $('voiceNote').innerHTML = '<br>برای ارسال صوت، آن را در پیام‌رسان ایتا به <a href="https://eitaa.com/' + id + '" target="_blank" dir="ltr">' + s.voiceContact + '</a> بفرستید.';
+      }
+      show('main');
+      if (s.saved) { showResult(s.saved.code, s.saved.reserve); }
+      else {
+        try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+        if (!s.open) { $('closed').textContent = 'ثبت‌نام نوبت این هفته بسته است. می‌توانید متن بفرستید یا پرسش پیشنهاد دهید.'; show('closed'); hide('speakForm'); }
+      }
+      updateForm();
+    })
+    .withFailureHandler(function () {
+      $('loading').textContent = 'خطا در اتصال. صفحه را دوباره باز کنید.';
+    })
+    .getStatus((getSaved() || {}).id || '');
+
+  function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? 'در حال ثبت...' : label; }
+
+  function submitSpeak() {
+    var reserve = S && S.mainFull;
+    var d = {
+      mode: 'speak', gender: GENDER,
+      name: $('name').value.trim(), phone: $('phone').value.trim(),
+      summary: $('summary').value.trim(), message: '',
+      rulesAccepted: $('agree').checked, dateLabel: INFO.dateLabel
+    };
+    var err = $('err'); err.textContent = '';
+    if (!d.gender) { err.textContent = 'لطفاً جنسیت را انتخاب کنید.'; return; }
+    if (reserve && (!d.name || !d.phone)) { err.textContent = 'برای رزرو، نام و شماره تماس را وارد کنید.'; return; }
+    if (!d.rulesAccepted) { err.textContent = 'لطفاً تیک تأیید قوانین را بزنید.'; $('agree').parentNode.scrollIntoView({ block: 'center' }); return; }
+
+    var btn = $('btn'), label = btn.textContent;
+    busy(btn, true);
+    google.script.run
+      .withSuccessHandler(function (r) {
+        if (r.ok) {
+          save({ id: r.id, code: r.code, reserve: r.reserve, eventDate: S.eventDate });
+          showResult(r.code, r.reserve);
+          return;
+        }
+        if (r.needReserveInfo) { S.mainFull = true; updateForm(); }
+        err.textContent = r.msg;
+        busy(btn, false, label);
+      })
+      .withFailureHandler(function () { err.textContent = 'خطا در ثبت. دوباره امتحان کنید.'; busy(btn, false, label); })
+      .register(d);
+  }
+
+  function submitText() {
+    var msg = $('message').value.trim(), err = $('tErr'); err.textContent = '';
+    if (msg.length < 3) { err.textContent = 'لطفاً متن خود را بنویسید.'; return; }
+    var btn = $('tBtn'); busy(btn, true);
+    google.script.run
+      .withSuccessHandler(function (r) {
+        if (r.ok) { hide('textForm'); show('textDone'); return; }
+        err.textContent = r.msg; busy(btn, false, 'ارسال متن');
+      })
+      .withFailureHandler(function () { err.textContent = 'خطا در ارسال. دوباره امتحان کنید.'; busy(btn, false, 'ارسال متن'); })
+      .register({ mode: 'text', message: msg, name: $('tName').value.trim(), dateLabel: INFO.dateLabel });
+  }
+
+  function submitSug() {
+    var txt = $('sugText').value.trim(), err = $('sErr'); err.textContent = '';
+    if (txt.length < 5) { err.textContent = 'لطفاً پیشنهاد خود را بنویسید.'; return; }
+    var btn = $('sBtn'); busy(btn, true);
+    google.script.run
+      .withSuccessHandler(function (r) {
+        if (r.ok) { hide('sugForm'); show('sugDone'); return; }
+        err.textContent = r.msg; busy(btn, false, 'ثبت پیشنهاد');
+      })
+      .withFailureHandler(function () { err.textContent = 'خطا در ثبت. دوباره امتحان کنید.'; busy(btn, false, 'ثبت پیشنهاد'); })
+      .suggest({ text: txt, name: $('sugName').value.trim() });
+  }
+  function newSug() { $('sugText').value = ''; busy($('sBtn'), false, 'ثبت پیشنهاد'); hide('sugDone'); show('sugForm'); }
+
+  // ساخت عکس کارت کد هویتی و دانلود آن
+  function downloadCard() {
+    var code = $('code').textContent;
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(function () {
+      var W = 800, H = 1000;
+      var c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      var x = c.getContext('2d');
+      var F = '"Vazirmatn", Tahoma, sans-serif';
+
+      x.fillStyle = '#0a1a3f'; x.fillRect(0, 0, W, H);
+      x.strokeStyle = '#2ec4b6'; x.lineWidth = 4; x.strokeRect(30, 30, W - 60, H - 60);
+      x.textAlign = 'center'; x.direction = 'rtl';
+
+      var lg = $('logoImg');
+      try { if (lg && lg.complete && lg.naturalWidth) x.drawImage(lg, W / 2 - 130, 40, 260, 260); } catch (e) {}
+
+      x.fillStyle = '#f4f1ea'; x.font = '500 36px ' + F;
+      x.fillText('کد هویتی' + (INFO.reserve ? ' (رزرو)' : ''), W / 2, 330);
+
+      x.direction = 'ltr'; x.fillStyle = '#2ec4b6'; x.font = '800 170px ' + F;
+      x.fillText(code, W / 2, 500);
+      x.direction = 'rtl';
+
+      x.fillStyle = '#f4f1ea'; x.font = '500 32px ' + F;
+      x.fillText((INFO.dateLabel || '') + ' – ' + (S ? S.timeText : ''), W / 2, 640);
+      x.font = '400 26px ' + F;
+      x.fillText(S ? S.location : '', W / 2, 700);
+      x.fillStyle = '#8fe8de'; x.font = '500 28px ' + F;
+      x.fillText('لطفاً سر موعد مقرر در اجتماع حضور داشته باشید', W / 2, 790);
+
+      x.fillStyle = '#9aa6c4'; x.font = '400 26px ' + F;
+      x.fillText('این کد را به مسئول برنامه نشان دهید', W / 2, H - 80);
+
+      var url = c.toDataURL('image/png');
+      $('shotImg').src = url;
+      try {
+        var a = document.createElement('a');
+        a.href = url; a.download = 'code-' + code + '.png';
+        document.body.appendChild(a); a.click(); a.remove();
+      } catch (e) {}
+      show('shotImg'); show('dlHint');
+    });
+  }
+</script>
+</body>
+</html>
