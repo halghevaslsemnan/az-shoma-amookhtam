@@ -76,7 +76,19 @@
     #shotImg { width: 100%; border-radius: 12px; margin-top: 12px; }
     a { color: var(--link); }
     .hidden { display: none !important; }
-  </style>
+  
+/* راهنمای تعاملی */
+.cm-dim{position:fixed;inset:0;background:#020a1ad0;z-index:200}
+.cm-hole{position:fixed;z-index:200;border-radius:14px;box-shadow:0 0 0 9999px #020a1ad0,0 0 0 3px var(--acc);pointer-events:none;transition:all .25s}
+.cm-tip{position:fixed;z-index:201;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 14px 40px #000a;transition:top .25s,left .25s;text-align:right}
+.cm-tip small{color:var(--muted);font-size:12.5px}.cm-tip b{display:block;font-size:17px;margin:2px 0 4px}
+.cm-tip p{margin:0 0 10px;line-height:1.95;font-size:14.5px;color:var(--text)}
+.cm-row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.cm-row button{width:auto!important;min-height:36px;padding:4px 14px!important;font-size:14px;margin:0!important;border-radius:10px}
+.cm-next{background:var(--acc)!important;color:#06202a!important;border:0!important;font-weight:700}
+.cm-ghost{background:transparent!important;color:var(--muted)!important;border:0!important}
+#helpFab{position:fixed;bottom:14px;left:14px;z-index:50;width:auto;padding:8px 14px;border-radius:99px;background:var(--card2);color:var(--text);border:1px solid var(--line);font:600 14px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+</style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b1a2e">
 </head>
 <body>
@@ -317,6 +329,7 @@ window.google = { script: { get run() {
         $('voiceNote').innerHTML = '<br>برای ارسال صوت، آن را در پیام‌رسان ایتا به <a href="https://eitaa.com/' + id + '" target="_blank" dir="ltr">' + s.voiceContact + '</a> بفرستید.';
       }
       show('main');
+      try { if (!localStorage.getItem('az-tour-v1')) setTimeout(azTour, 700); } catch (e) {}
       if (s.saved) { showResult(s.saved.code, s.saved.reserve); }
       else {
         try { localStorage.removeItem(STORE_KEY); } catch (e) {}
@@ -433,6 +446,91 @@ window.google = { script: { get run() {
       show('shotImg'); show('dlHint');
     });
   }
+</script>
+<script>
+/* ---------- راهنمای تعاملی (نورافکن روی بخش‌های واقعی صفحه) ---------- */
+function coach(steps,onDone){
+ const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+ const dim=document.createElement('div');dim.className='cm-dim';
+ const hole=document.createElement('div');hole.className='cm-hole';
+ const tip=document.createElement('div');tip.className='cm-tip';tip.setAttribute('role','dialog');tip.setAttribute('aria-live','polite');
+ document.body.append(dim,hole,tip);
+ let i=0,target=null,busy=false;
+ const find=s=>!s.sel?null:typeof s.sel==='function'?s.sel():document.querySelector(s.sel);
+ function place(){
+  const vw=innerWidth,vh=innerHeight,w=Math.min(340,vw-24);tip.style.width=w+'px';
+  if(!target||!target.getClientRects().length){
+   hole.style.display='none';dim.style.display='block';
+   tip.style.left=(vw-w)/2+'px';tip.style.top=Math.max(12,(vh-tip.offsetHeight)/2)+'px';tip.dataset.side='center';return;
+  }
+  dim.style.display='none';hole.style.display='block';
+  const r=target.getBoundingClientRect(),p=6,top=Math.max(4,r.top-p),bottom=Math.min(vh-4,r.bottom+p);
+  Object.assign(hole.style,{left:(r.left-p)+'px',top:top+'px',width:(r.width+2*p)+'px',height:Math.max(0,bottom-top)+'px'});
+  const th=tip.offsetHeight,below=vh-bottom>th+16||top<th+16&&vh-bottom>=top;
+  tip.dataset.side=below?'below':'above';
+  tip.style.top=(below?Math.min(vh-th-8,bottom+10):Math.max(8,top-th-10))+'px';
+  tip.style.left=Math.min(vw-w-12,Math.max(12,r.left+r.width/2-w/2))+'px';
+ }
+ async function show(){
+  if(busy)return;busy=true;
+  const s=steps[i];
+  try{if(s.before)await s.before()}catch(e){}
+  await new Promise(r=>setTimeout(r,s.before?350:60));
+  target=find(s);
+  if(target){target.scrollIntoView({block:'center',behavior:'instant'});await new Promise(r=>setTimeout(r,120))}
+  tip.replaceChildren();
+  const step=document.createElement('small');step.textContent=fa(i+1)+' از '+fa(steps.length);
+  const h=document.createElement('b');h.textContent=s.title;
+  const p=document.createElement('p');p.textContent=s.text;
+  const row=document.createElement('div');row.className='cm-row';
+  const skip=document.createElement('button');skip.type='button';skip.className='cm-ghost';skip.textContent='رد کردن';skip.onclick=end;
+  row.append(skip);
+  if(i>0){const back=document.createElement('button');back.type='button';back.className='cm-ghost';back.textContent='قبلی';back.onclick=()=>{i--;show()};row.append(back)}
+  const extra=s.button&&s.button();if(extra)row.append(extra);
+  const next=document.createElement('button');next.type='button';next.className='cm-next';next.textContent=i===steps.length-1?'تمام':'بعدی';
+  next.onclick=()=>{if(i===steps.length-1)end();else{i++;show()}};row.append(next);
+  tip.append(step,h,p,row);place();next.focus({preventScroll:true});busy=false;
+ }
+ function end(){removeEventListener('resize',place);removeEventListener('scroll',place,true);dim.remove();hole.remove();tip.remove();if(onDone)onDone()}
+ addEventListener('resize',place);addEventListener('scroll',place,true);
+ tip.addEventListener('keydown',e=>{if(e.key==='Escape')end()});
+ show();
+}
+function installText(){
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),done=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(done)return 'برنامه روی گوشی شما نصب است. 👌';
+ return ios?'در Safari، دکمهٔ اشتراک‌گذاری (مربع با فلش رو به بالا) را بزنید و «Add to Home Screen» را انتخاب کنید تا آیکون برنامه کنار برنامه‌های دیگرتان بنشیند.'
+  :'در Chrome، منوی سه‌نقطهٔ بالای صفحه (⋮) را بزنید و «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را انتخاب کنید تا آیکون برنامه کنار برنامه‌های دیگرتان بنشیند.';
+}
+let installEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+function installBtn(){
+ if(!installEvt)return null;const b=document.createElement('button');b.type='button';b.className='cm-next';b.textContent='نصب برنامه';
+ b.onclick=async()=>{installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;b.remove()};return b;
+}
+
+function azTour(){
+ try{localStorage.setItem('az-tour-v1','1')}catch(e){}
+ var res=!document.getElementById('resultBox').classList.contains('hidden');
+ var steps=[
+  {title:'به «از شما آموختم» خوش آمدید',text:'اینجا جایگاه شنیدن صدای شماست؛ هر دوشنبه ساعت ۲۰ یک پرسش و فرصت صحبت برای مردم. بیایید بخش‌های صفحه را با هم ببینیم.'},
+  {sel:'.question',title:'پرسش این هفته',text:'موضوع گفت‌وگوی این هفته اینجاست. هر هفته پرسش تازه‌ای می‌آید.'},
+  {sel:'.chips',title:'زمان و مکان',text:'روز، ساعت و محل برگزاری برنامه. تاریخ همیشه دوشنبهٔ پیش روست.'}
+ ];
+ if(!res)steps.push(
+  {sel:'#tab-speak',title:'نوبت صحبت',text:'اگر می‌خواهید پشت تریبون صحبت کنید، همین بخش است.',before:function(){setTab('speak')}},
+  {sel:'#genderSeg',title:'۱. جنسیت',text:'جنسیت را انتخاب کنید. نام و شماره اختیاری است؛ فقط اگر ظرفیت پر شده باشد و رزرو کنید، لازم می‌شود.'},
+  {sel:'#rulesBox',title:'۲. قوانین گفت‌وگو',text:'قوانین را بخوانید و تأیید کنید. بعد دکمهٔ ثبت را بزنید تا کد نوبت (مثل A-3) بگیرید؛ کارت کدتان را ذخیره کنید و شب برنامه با اعلام کد صحبت کنید.'});
+ else steps.push({sel:'#resultBox',title:'کد نوبت شما',text:'شما برای این هفته نوبت گرفته‌اید. این کد را نگه دارید و شب برنامه با اعلام آن صحبت کنید.'});
+ steps.push(
+  {sel:'#tab-text',title:'ارسال متن یا صدا',text:'نمی‌خواهید پشت تریبون بیایید؟ حرفتان را بنویسید یا صدایتان را در ایتا بفرستید.',before:function(){setTab('text')}},
+  {sel:'#tab-sug',title:'پیشنهاد پرسش',text:'برای هفته‌های بعد موضوع یا پرسش پیشنهاد بدهید.',before:function(){setTab('sug')}},
+  {title:'📲 نصب روی گوشی',text:installText(),button:installBtn}
+ );
+ coach(steps,function(){setTab('speak');scrollTo({top:0})});
+}
+(function(){
+ var b=document.createElement('button');b.id='helpFab';b.type='button';b.textContent='❓ راهنما';b.onclick=azTour;document.body.appendChild(b);
+})();
 </script>
 </body>
 </html>
