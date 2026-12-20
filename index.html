@@ -93,6 +93,21 @@
 .linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;width:auto;min-height:0;margin:0}
 .acct-note{margin:0 0 10px;font-size:14px;opacity:.85;line-height:1.9}
 .acct-btn{width:100%}
+.teaser{display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:12px;width:100%;text-align:right;margin:0 0 14px;padding:14px 16px;border-radius:18px;border:1px solid rgba(46,196,182,.35);background:linear-gradient(135deg,rgba(46,196,182,.14),rgba(255,255,255,.04));color:inherit;cursor:pointer;font:inherit;min-height:0}
+.teaser .ti{font-size:26px;line-height:1;text-align:center}
+.teaser b{display:block;font-size:16px;line-height:1.6}
+.teaser small{display:block;font-size:13px;opacity:.8;line-height:1.7;font-weight:400}
+.teaser .ch{font-size:22px;opacity:.7}
+.teaser.textT{margin-top:14px;background:rgba(255,255,255,.04);border-style:dashed}
+.card{position:relative}
+.xclose{position:absolute;top:10px;left:10px;width:36px!important;min-height:36px!important;height:36px;padding:0!important;margin:0!important;border-radius:10px;font-size:20px;line-height:1;background:rgba(255,255,255,.08)!important;color:inherit!important;border:0}
+.weeks{display:grid;gap:8px;margin-bottom:12px}
+.wk{display:block;width:100%;text-align:right;padding:10px 12px!important;margin:0!important;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04)!important;color:inherit!important;font:inherit;min-height:0}
+.wk b{display:block;font-size:15px}
+.wk .occ{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.wk .occ i{font-style:normal;font-size:12.5px;background:rgba(46,196,182,.18);border-radius:99px;padding:1px 10px}
+.wk .occ.none{font-size:12.5px;opacity:.6}
+.wk.on{border-color:#2ec4b6;background:rgba(46,196,182,.16)!important;box-shadow:0 0 0 3px rgba(46,196,182,.18)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b1a2e">
 </head>
@@ -128,10 +143,56 @@
   </div>
 
   <div id="main" class="hidden">
-    <div class="tabs">
-      <button type="button" id="tab-speak" class="on" onclick="setTab('speak')">🎤 نوبت صحبت</button>
-      <button type="button" id="tab-text" onclick="setTab('text')">✉️ ارسال متن</button>
-      <button type="button" id="tab-sug" onclick="setTab('sug')">💡 پیشنهاد پرسش</button>
+    <button type="button" class="teaser sugT" id="sugTeaser" onclick="openPane('sug',true)">
+      <span class="ti">💡</span><span><b>پرسش هفته‌های بعد را شما پیشنهاد دهید</b><small>یک دوشنبه را انتخاب کنید و پرسشی متناسب با مناسبت همان هفته بنویسید</small></span><span class="ch">‹</span>
+    </button>
+    <!-- ===== پیشنهاد پرسش ===== -->
+    <div id="pane-sug" class="card hidden">
+      <button type="button" class="xclose" onclick="openPane('sug',false)" aria-label="بستن">×</button>
+      <h2>پیشنهاد پرسش یا موضوع</h2>
+      <div class="note">دوست دارید هفته‌های بعد درباره‌ی چه حرف بزنیم؟ پرسش یا موضوع پیشنهادی خود را درباره‌ی <b>مسائل روز</b> بنویسید.</div>
+
+      <details class="box">
+        <summary>راهنمای نوشتن یک پرسش خوب</summary>
+        <p>پرسش خوب، پرسشی است که <b>هر کسی از تجربه‌ی خودش</b> جوابی برایش داشته باشد و جواب‌ها با هم فرق کند.</p>
+        <ul>
+          <li><b>درباره‌ی مسائل روز باشد؛</b> موضوعی که این روزها ذهن مردم را درگیر کرده است.</li>
+          <li><b>باز بپرسید، نه بله یا نه.</b> «آیا ... یا نه؟» جواب همه را یکی می‌کند و بحث زود تمام می‌شود.</li>
+          <li><b>جواب از پیش معلوم نداشته باشد.</b> اگر همه از قبل جواب را می‌دانند، کسی برای صحبت نمی‌آید.</li>
+          <li><b>از زندگی روزمره باشد، نه تحلیل تخصصی.</b> مردم از تجربه‌ی خودشان راحت‌تر حرف می‌زنند تا از سیاست خارجی.</li>
+          <li><b>ملموس و نزدیک باشد:</b> سمنان، محله، خانواده، جوان‌ها.</li>
+          <li><b>به «ما چه کاری می‌توانیم بکنیم» برسد.</b> این‌طور حرف‌ها به پیشنهاد و عمل ختم می‌شود.</li>
+          <li><b>کوتاه و ساده باشد،</b> در یک جمله.</li>
+          <li><b>از موضوعات تفرقه‌انگیز و جناحی پرهیز کنید.</b></li>
+        </ul>
+        <p><b>چند شروع آماده:</b><br>
+          «اگر شما ... بودید، چه چیزی را عوض می‌کردید؟»<br>
+          «چه کاری از دست ما مردم برمی‌آید تا ...؟»<br>
+          «از ... چه درسی گرفته‌اید که امروز هم به کار می‌آید؟»</p>
+        <p><span class="no">✗</span> «آیا گرانی زندگی مردم را سخت کرده است یا نه؟»<br>
+          <small style="color:var(--muted)">جواب همه «بله» است و بحث با یک کلمه تمام می‌شود.</small><br>
+          <span class="ok">✓</span> «در روزهای گرانی، ما مردم چطور می‌توانیم هوای هم را داشته باشیم؟»<br>
+          <small style="color:var(--muted)">هر کس از تجربه‌ی خودش راهکار متفاوتی می‌گوید.</small><br><br>
+          <span class="ok">✓</span> «اگر شما برگزارکننده‌ی این اجتماع بودید، چه چیزی را عوض می‌کردید تا جوان‌ها بیشتر بیایند؟»<br>
+          <span class="ok">✓</span> «سمنان برای جوان‌ها چه کم دارد و ما مردم چه سهمی می‌توانیم داشته باشیم؟»<br>
+          <span class="ok">✓</span> «کدام رسم و سنت خوب قدیمی سمنان را باید دوباره زنده کنیم؟»</p>
+      </details>
+
+      <div id="sugForm">
+        <label class="f">برای کدام دوشنبه؟ <small>(مناسبت‌های تقویمی هر هفته کنارش آمده)</small></label>
+        <div id="weekPick" class="weeks"></div>
+        <label class="f">پرسش یا موضوع پیشنهادی <span class="req">*</span></label>
+        <textarea id="sugText" maxlength="1000" placeholder="مثلاً: چه کاری از دست ما برمی‌آید تا ..."></textarea>
+        <label class="f">نام <small>(اختیاری)</small></label>
+        <input type="text" id="sugName" maxlength="60">
+        <button id="sBtn" type="button" onclick="submitSug()">ثبت پیشنهاد</button>
+        <div id="sErr" class="error"></div>
+      </div>
+      <div id="sugDone" class="result hidden">
+        <div class="code" style="font-size:40px">✓</div>
+        <div>پیشنهاد شما ثبت شد. ممنون!</div>
+        <button class="sec" type="button" onclick="newSug()">ثبت پیشنهاد دیگر</button>
+      </div>
     </div>
 
     <!-- ===== نوبت صحبت ===== -->
@@ -178,8 +239,12 @@
       </div>
     </div>
 
+    <button type="button" class="teaser textT" id="textTeaser" onclick="openPane('text',true)">
+      <span class="ti">✉️</span><span><b>نمی‌توانید حضوری بیایید؟</b><small>حرفتان را بنویسید یا صدایتان را بفرستید؛ در کانال برنامه منتشر می‌شود</small></span><span class="ch">‹</span>
+    </button>
     <!-- ===== ارسال متن ===== -->
     <div id="pane-text" class="card hidden">
+      <button type="button" class="xclose" onclick="openPane('text',false)" aria-label="بستن">×</button>
       <h2>ارسال متن یا صوت</h2>
       <div class="note">اگر نمی‌خواهید در جایگاه صحبت کنید، حرفتان را بنویسید. برای متن، کد و نوبت لازم نیست؛ مطالب در کانال برنامه منتشر می‌شود.<span id="voiceNote"></span></div>
       <div id="textForm">
@@ -196,51 +261,6 @@
       </div>
     </div>
 
-    <!-- ===== پیشنهاد پرسش ===== -->
-    <div id="pane-sug" class="card hidden">
-      <h2>پیشنهاد پرسش یا موضوع</h2>
-      <div class="note">دوست دارید هفته‌های بعد درباره‌ی چه حرف بزنیم؟ پرسش یا موضوع پیشنهادی خود را درباره‌ی <b>مسائل روز</b> بنویسید.</div>
-
-      <details class="box">
-        <summary>راهنمای نوشتن یک پرسش خوب</summary>
-        <p>پرسش خوب، پرسشی است که <b>هر کسی از تجربه‌ی خودش</b> جوابی برایش داشته باشد و جواب‌ها با هم فرق کند.</p>
-        <ul>
-          <li><b>درباره‌ی مسائل روز باشد؛</b> موضوعی که این روزها ذهن مردم را درگیر کرده است.</li>
-          <li><b>باز بپرسید، نه بله یا نه.</b> «آیا ... یا نه؟» جواب همه را یکی می‌کند و بحث زود تمام می‌شود.</li>
-          <li><b>جواب از پیش معلوم نداشته باشد.</b> اگر همه از قبل جواب را می‌دانند، کسی برای صحبت نمی‌آید.</li>
-          <li><b>از زندگی روزمره باشد، نه تحلیل تخصصی.</b> مردم از تجربه‌ی خودشان راحت‌تر حرف می‌زنند تا از سیاست خارجی.</li>
-          <li><b>ملموس و نزدیک باشد:</b> سمنان، محله، خانواده، جوان‌ها.</li>
-          <li><b>به «ما چه کاری می‌توانیم بکنیم» برسد.</b> این‌طور حرف‌ها به پیشنهاد و عمل ختم می‌شود.</li>
-          <li><b>کوتاه و ساده باشد،</b> در یک جمله.</li>
-          <li><b>از موضوعات تفرقه‌انگیز و جناحی پرهیز کنید.</b></li>
-        </ul>
-        <p><b>چند شروع آماده:</b><br>
-          «اگر شما ... بودید، چه چیزی را عوض می‌کردید؟»<br>
-          «چه کاری از دست ما مردم برمی‌آید تا ...؟»<br>
-          «از ... چه درسی گرفته‌اید که امروز هم به کار می‌آید؟»</p>
-        <p><span class="no">✗</span> «آیا گرانی زندگی مردم را سخت کرده است یا نه؟»<br>
-          <small style="color:var(--muted)">جواب همه «بله» است و بحث با یک کلمه تمام می‌شود.</small><br>
-          <span class="ok">✓</span> «در روزهای گرانی، ما مردم چطور می‌توانیم هوای هم را داشته باشیم؟»<br>
-          <small style="color:var(--muted)">هر کس از تجربه‌ی خودش راهکار متفاوتی می‌گوید.</small><br><br>
-          <span class="ok">✓</span> «اگر شما برگزارکننده‌ی این اجتماع بودید، چه چیزی را عوض می‌کردید تا جوان‌ها بیشتر بیایند؟»<br>
-          <span class="ok">✓</span> «سمنان برای جوان‌ها چه کم دارد و ما مردم چه سهمی می‌توانیم داشته باشیم؟»<br>
-          <span class="ok">✓</span> «کدام رسم و سنت خوب قدیمی سمنان را باید دوباره زنده کنیم؟»</p>
-      </details>
-
-      <div id="sugForm">
-        <label class="f">پرسش یا موضوع پیشنهادی <span class="req">*</span></label>
-        <textarea id="sugText" maxlength="1000" placeholder="مثلاً: چه کاری از دست ما برمی‌آید تا ..."></textarea>
-        <label class="f">نام <small>(اختیاری)</small></label>
-        <input type="text" id="sugName" maxlength="60">
-        <button id="sBtn" type="button" onclick="submitSug()">ثبت پیشنهاد</button>
-        <div id="sErr" class="error"></div>
-      </div>
-      <div id="sugDone" class="result hidden">
-        <div class="code" style="font-size:40px">✓</div>
-        <div>پیشنهاد شما ثبت شد. ممنون!</div>
-        <button class="sec" type="button" onclick="newSug()">ثبت پیشنهاد دیگر</button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -281,7 +301,12 @@ window.google = { script: { get run() {
   function getSaved() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; } }
   function save(o) { try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) {} }
 
-  function setTab(t) {
+  function openPane(k, on) {
+    toggle('pane-' + k, on); toggle(k + 'Teaser', !on);
+    if (on) { if (k === 'sug') drawWeeks(); setTimeout(function () { $('pane-' + k).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
+  }
+  function setTab(t) { if (t === 'text' || t === 'sug') openPane(t, true); }
+  function oldSetTab(t) {
     ['speak', 'text', 'sug'].forEach(function (k) {
       $('tab-' + k).classList.toggle('on', k === t);
       toggle('pane-' + k, k === t);
@@ -404,8 +429,44 @@ window.google = { script: { get run() {
       .register({ mode: 'text', message: msg, name: $('tName').value.trim(), dateLabel: INFO.dateLabel, token: (window.HVAuth && HVAuth.token()) || '' });
   }
 
+  /* مناسبت‌های تقویم رسمی (دی تا اسفند ۱۴۰۵) — تاریخ میلادی همان روز */
+  var OCC = [
+    ['2026-12-21', 'شب یلدا'],
+    ['2026-12-23', 'ولادت امام علی (ع) و روز پدر'], ['2026-12-23', 'آغاز ایام‌البیض (اعتکاف)'],
+    ['2026-12-30', 'روز بصیرت (۹ دی)'],
+    ['2027-01-03', 'سالروز شهادت سردار سلیمانی'], ['2027-01-04', 'شهادت امام موسی کاظم (ع)'],
+    ['2027-01-06', 'عید مبعث'], ['2027-01-09', 'قیام ۱۹ دی مردم قم'],
+    ['2027-01-12', 'ولادت امام حسین (ع) و روز پاسدار'], ['2027-01-13', 'ولادت حضرت ابوالفضل (ع) و روز جانباز'],
+    ['2027-01-14', 'ولادت امام سجاد (ع)'], ['2027-01-20', 'ولادت حضرت علی‌اکبر (ع) و روز جوان'],
+    ['2027-01-24', 'نیمهٔ شعبان، ولادت امام زمان (عج)'],
+    ['2027-02-01', 'آغاز دههٔ فجر، بازگشت امام خمینی'], ['2027-02-08', 'آغاز ماه رمضان'],
+    ['2027-02-11', '۲۲ بهمن، پیروزی انقلاب'], ['2027-02-17', 'وفات حضرت خدیجه (س)'],
+    ['2027-02-22', 'ولادت امام حسن (ع)'], ['2027-02-24', 'روز مهندس'],
+    ['2027-02-25', 'شب‌های قدر'], ['2027-02-28', 'شهادت امام علی (ع)'],
+    ['2027-03-05', 'روز جهانی قدس'], ['2027-03-06', 'روز درختکاری'],
+    ['2027-03-10', 'عید فطر'], ['2027-03-20', 'روز ملی شدن صنعت نفت']
+  ];
+  var PICKED_WEEK = '';
+  function isoAdd(iso, d) { var t = new Date(iso + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); }
+  function weekOcc(mon) {
+    var a = isoAdd(mon, -3), b = isoAdd(mon, 3), seen = {};
+    return OCC.filter(function (o) { if (o[0] < a || o[0] > b || seen[o[1]]) return false; seen[o[1]] = 1; return true; }).map(function (o) { return o[1]; });
+  }
+  function drawWeeks() {
+    var box = $('weekPick'); if (!box || !S) return;
+    var html = '';
+    for (var i = 1; i <= 8; i++) {
+      var mon = isoAdd(S.eventDate, 7 * i), occ = weekOcc(mon);
+      html += '<button type="button" class="wk' + (PICKED_WEEK === mon ? ' on' : '') + '" data-d="' + mon + '"><b>' + faDate(mon) + '</b>' +
+        (occ.length ? '<span class="occ">' + occ.map(function (x) { return '<i>' + escH(x) + '</i>'; }).join('') + '</span>' : '<span class="occ none">بدون مناسبت خاص</span>') + '</button>';
+    }
+    box.innerHTML = html;
+    [].forEach.call(box.querySelectorAll('.wk'), function (b) { b.onclick = function () { PICKED_WEEK = b.dataset.d; drawWeeks(); $('sugText').focus(); }; });
+  }
+
   function submitSug() {
     var txt = $('sugText').value.trim(), err = $('sErr'); err.textContent = '';
+    if (!PICKED_WEEK) { err.textContent = 'اول یکی از دوشنبه‌ها را انتخاب کنید.'; $('weekPick').scrollIntoView({ block: 'center' }); return; }
     if (txt.length < 5) { err.textContent = 'لطفاً پیشنهاد خود را بنویسید.'; return; }
     var btn = $('sBtn'); busy(btn, true);
     google.script.run
@@ -414,9 +475,9 @@ window.google = { script: { get run() {
         err.textContent = r.msg; busy(btn, false, 'ثبت پیشنهاد');
       })
       .withFailureHandler(function () { err.textContent = 'خطا در ثبت. دوباره امتحان کنید.'; busy(btn, false, 'ثبت پیشنهاد'); })
-      .suggest({ text: txt, name: $('sugName').value.trim() });
+      .suggest({ text: txt, name: $('sugName').value.trim(), forDate: PICKED_WEEK, occasion: weekOcc(PICKED_WEEK).join('، '), token: (window.HVAuth && HVAuth.token()) || '' });
   }
-  function newSug() { $('sugText').value = ''; busy($('sBtn'), false, 'ثبت پیشنهاد'); hide('sugDone'); show('sugForm'); }
+  function newSug() { $('sugText').value = ''; PICKED_WEEK = ''; drawWeeks(); busy($('sBtn'), false, 'ثبت پیشنهاد'); hide('sugDone'); show('sugForm'); }
 
   // ساخت عکس کارت کد هویتی و دانلود آن
   function downloadCard() {
@@ -534,16 +595,16 @@ function azTour(){
   {sel:'.chips',title:'زمان و مکان',text:'روز، ساعت و محل برگزاری برنامه. تاریخ همیشه دوشنبهٔ پیش روست.'}
  ];
  if(!res)steps.push(
-  {sel:'#tab-speak',title:'نوبت صحبت',text:'اگر می‌خواهید پشت تریبون صحبت کنید، همین بخش است.',before:function(){setTab('speak')}},
-  {sel:'#genderSeg',title:'۱. جنسیت',text:'جنسیت را انتخاب کنید. نام و شماره اختیاری است؛ فقط اگر ظرفیت پر شده باشد و رزرو کنید، لازم می‌شود.'},
+  {sel:'#pane-speak',title:'نوبت صحبت',text:'اگر می‌خواهید پشت تریبون صحبت کنید، همین بخش است. برای گرفتن نوبت وارد حساب حلقه وصل می‌شوید؛ اگر حساب ندارید با شمارهٔ همراه ساخته می‌شود.'},
+  {sel:'#genderSeg',title:'۱. جنسیت',text:'جنسیت را انتخاب کنید.'},
   {sel:'#rulesBox',title:'۲. قوانین گفت‌وگو',text:'قوانین را بخوانید و تأیید کنید. بعد دکمهٔ ثبت را بزنید تا کد نوبت (مثل A-3) بگیرید؛ کارت کدتان را ذخیره کنید و شب برنامه با اعلام کد صحبت کنید.'});
  else steps.push({sel:'#resultBox',title:'کد نوبت شما',text:'شما برای این هفته نوبت گرفته‌اید. این کد را نگه دارید و شب برنامه با اعلام آن صحبت کنید.'});
  steps.push(
-  {sel:'#tab-text',title:'ارسال متن یا صدا',text:'نمی‌خواهید پشت تریبون بیایید؟ حرفتان را بنویسید یا صدایتان را در ایتا بفرستید.',before:function(){setTab('text')}},
-  {sel:'#tab-sug',title:'پیشنهاد پرسش',text:'برای هفته‌های بعد موضوع یا پرسش پیشنهاد بدهید.',before:function(){setTab('sug')}},
+  {sel:'#sugTeaser',title:'پیشنهاد پرسش',text:'برای دوشنبه‌های آینده پرسش پیشنهاد بدهید؛ مناسبت تقویمی هر هفته را هم می‌بینید.'},
+  {sel:'#textTeaser',title:'ارسال متن یا صدا',text:'نمی‌توانید حضوری بیایید؟ حرفتان را بنویسید یا صدایتان را در ایتا بفرستید.'},
   {title:'📲 نصب روی گوشی',text:installText(),button:installBtn}
  );
- coach(steps,function(){setTab('speak');scrollTo({top:0})});
+ coach(steps,function(){scrollTo({top:0})});
 }
 (function(){
  var b=document.createElement('button');b.id='helpFab';b.type='button';b.textContent='❓ راهنما';b.onclick=azTour;document.body.appendChild(b);
