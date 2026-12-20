@@ -88,6 +88,11 @@
 .cm-next{background:var(--acc)!important;color:#06202a!important;border:0!important;font-weight:700}
 .cm-ghost{background:transparent!important;color:var(--muted)!important;border:0!important}
 #helpFab{position:fixed;bottom:14px;left:14px;z-index:50;width:auto;padding:8px 14px;border-radius:99px;background:var(--card2);color:var(--text);border:1px solid var(--line);font:600 14px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.acct-me{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.acct-me span{opacity:.75}
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;width:auto;min-height:0;margin:0}
+.acct-note{margin:0 0 10px;font-size:14px;opacity:.85;line-height:1.9}
+.acct-btn{width:100%}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b1a2e">
 </head>
@@ -132,12 +137,13 @@
     <!-- ===== نوبت صحبت ===== -->
     <div id="pane-speak" class="card">
       <h2>نوبت صحبت در جایگاه</h2>
-      <div class="steps"><div><b>۱</b>جنسیت</div><div><b>۲</b>تأیید قوانین</div><div><b>۳</b>دریافت کد</div></div>
+      <div class="steps"><div><b>۱</b>ورود به حساب</div><div><b>۲</b>جنسیت و قوانین</div><div><b>۳</b>دریافت کد</div></div>
       <div id="closed" class="error hidden"></div>
       <div id="speakForm">
         <div id="reserveWarn" class="warn hidden">
-          ظرفیت نوبت‌های این هفته تکمیل شده است. می‌توانید <b>رزرو</b> کنید تا اگر کسی حاضر نشد، با شما هماهنگ کنیم. برای رزرو، نام و شماره تماس لازم است.
+          ظرفیت نوبت‌های این هفته تکمیل شده است. می‌توانید <b>رزرو</b> کنید تا اگر کسی حاضر نشد، با شما هماهنگ کنیم.
         </div>
+        <div class="group acct" id="acctBox"></div>
 
         <label class="f">جنسیت <span class="req">*</span></label>
         <div class="seg" id="genderSeg">
@@ -145,13 +151,6 @@
           <button type="button" data-v="female" onclick="pickGender(this)">خانم</button>
         </div>
 
-        <div class="group">
-          <div class="gt" id="contactTitle">اطلاعات تماس <small>(اختیاری – فقط برای هماهنگی نوبت)</small></div>
-          <label class="f">نام و نام خانوادگی <span id="nameReq" class="req hidden">*</span></label>
-          <input type="text" id="name" maxlength="60" autocomplete="name">
-          <label class="f">شماره تماس <span id="phoneReq" class="req hidden">*</span></label>
-          <input type="tel" id="phone" maxlength="15" placeholder="0912xxxxxxx" dir="ltr" inputmode="tel">
-        </div>
 
         <label class="f">چکیده صحبت شما <small>(اختیاری)</small></label>
         <input type="text" id="summary" maxlength="300" placeholder="در یک جمله، می‌خواهید درباره‌ی چه حرف بزنید؟">
@@ -245,6 +244,7 @@
   </div>
 </div>
 
+<script src="/auth.js"></script>
 <script>
 var API_URL = 'https://script.google.com/macros/s/AKfycbz8zLQvs6c29FmelQy9R9kz6EqBnG0mKYCCTrNgQV87kremyoz83VbRbtF4MIYbupo/exec';
 window.google = { script: { get run() {
@@ -298,10 +298,23 @@ window.google = { script: { get run() {
   function updateForm() {
     var reserve = S && S.mainFull;
     toggle('reserveWarn', reserve);
-    toggle('nameReq', reserve); toggle('phoneReq', reserve);
-    $('contactTitle').innerHTML = reserve ? 'اطلاعات تماس <small>(برای رزرو الزامی است)</small>' : 'اطلاعات تماس <small>(اختیاری – فقط برای هماهنگی نوبت)</small>';
+    drawAcct();
     $('btn').textContent = reserve ? 'ثبت رزرو' : 'دریافت نوبت';
   }
+
+  /* حساب یکپارچهٔ حلقه وصل: برای گرفتن نوبت باید وارد حساب بود */
+  function drawAcct() {
+    var u = window.HVAuth && HVAuth.user(), b = $('acctBox'); if (!b) return;
+    if (u && u.first) {
+      b.innerHTML = '<div class="gt">نوبت به نام شما ثبت می‌شود</div><div class="acct-me"><b>' + escH(u.first + ' ' + u.last) + '</b><span dir="ltr">' + escH(u.mobile) + '</span>' +
+        '<button type="button" class="linkbtn" onclick="HVAuth.account()">تغییر حساب</button></div>';
+    } else {
+      b.innerHTML = '<div class="gt">ورود به حساب <small>(لازم برای گرفتن نوبت)</small></div><p class="acct-note">با یک حساب حلقه وصل در همهٔ طرح‌ها وارد می‌شوید. اگر حساب ندارید، با شمارهٔ همراه در کمتر از یک دقیقه ساخته می‌شود.</p>' +
+        '<button type="button" class="acct-btn" onclick="HVAuth.require().catch(function(){})">ورود / ثبت‌نام</button>';
+    }
+  }
+  function escH(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  window.addEventListener('hv-auth', drawAcct);
 
   function showResult(code, reserve) {
     INFO.reserve = reserve;
@@ -340,7 +353,7 @@ window.google = { script: { get run() {
     .withFailureHandler(function () {
       $('loading').textContent = 'خطا در اتصال. صفحه را دوباره باز کنید.';
     })
-    .getStatus((getSaved() || {}).id || '');
+    .getStatus((getSaved() || {}).id || '', (window.HVAuth && HVAuth.token()) || '');
 
   function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? 'در حال ثبت...' : label; }
 
@@ -348,16 +361,18 @@ window.google = { script: { get run() {
     var reserve = S && S.mainFull;
     var d = {
       mode: 'speak', gender: GENDER,
-      name: $('name').value.trim(), phone: $('phone').value.trim(),
       summary: $('summary').value.trim(), message: '',
       rulesAccepted: $('agree').checked, dateLabel: INFO.dateLabel
     };
     var err = $('err'); err.textContent = '';
     if (!d.gender) { err.textContent = 'لطفاً جنسیت را انتخاب کنید.'; return; }
-    if (reserve && (!d.name || !d.phone)) { err.textContent = 'برای رزرو، نام و شماره تماس را وارد کنید.'; return; }
     if (!d.rulesAccepted) { err.textContent = 'لطفاً تیک تأیید قوانین را بزنید.'; $('agree').parentNode.scrollIntoView({ block: 'center' }); return; }
 
     var btn = $('btn'), label = btn.textContent;
+    HVAuth.require({ reason: 'برای گرفتن نوبت صحبت، وارد حساب حلقه وصل شوید.' }).then(function (u) {
+      d.token = u.token; send();
+    }, function () {});
+    function send() {
     busy(btn, true);
     google.script.run
       .withSuccessHandler(function (r) {
@@ -367,11 +382,13 @@ window.google = { script: { get run() {
           return;
         }
         if (r.needReserveInfo) { S.mainFull = true; updateForm(); }
+        if (r.needLogin) { HVAuth.logout(); }
         err.textContent = r.msg;
         busy(btn, false, label);
       })
       .withFailureHandler(function () { err.textContent = 'خطا در ثبت. دوباره امتحان کنید.'; busy(btn, false, label); })
       .register(d);
+    }
   }
 
   function submitText() {
@@ -384,7 +401,7 @@ window.google = { script: { get run() {
         err.textContent = r.msg; busy(btn, false, 'ارسال متن');
       })
       .withFailureHandler(function () { err.textContent = 'خطا در ارسال. دوباره امتحان کنید.'; busy(btn, false, 'ارسال متن'); })
-      .register({ mode: 'text', message: msg, name: $('tName').value.trim(), dateLabel: INFO.dateLabel });
+      .register({ mode: 'text', message: msg, name: $('tName').value.trim(), dateLabel: INFO.dateLabel, token: (window.HVAuth && HVAuth.token()) || '' });
   }
 
   function submitSug() {
